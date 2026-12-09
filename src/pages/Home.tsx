@@ -110,7 +110,7 @@ function WhyUs() {
         <div className="aspect-[4/5] overflow-hidden rounded-[2rem]">
           <motion.img style={{ y, scale: 1.18 }} src="/images/kampa.jpg" alt="Touring caravan with awning" className="h-full w-full object-cover" />
         </div>
-        <Reveal delay={0.2} className="absolute -right-4 -bottom-8 w-56 rounded-3xl bg-forest p-6 text-white shadow-2xl md:-right-10">
+        <Reveal delay={0.2} className="absolute right-4 -bottom-8 w-56 rounded-3xl bg-forest p-6 text-white shadow-2xl md:-right-10">
           <p className="font-display text-5xl font-semibold text-brass">4.9</p>
           <Stars n={5} />
           <p className="mt-2 text-sm text-white/75">Average customer rating</p>

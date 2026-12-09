@@ -34,7 +34,9 @@ function Page({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   const location = useLocation();
-  useEffect(() => window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior }), [location.pathname]);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [location.pathname]);
   const routes: [string, React.ReactNode][] = [
     ["/", <Home />],
     ["/caravans-for-sale", <Caravans />],
