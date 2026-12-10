@@ -14,12 +14,12 @@ export default function Contact() {
     ...(SITE.phone ? [["phone", "Call us", SITE.phone, `tel:${telHref(SITE.phone)}`]] : []),
     ...(SITE.whatsapp ? [["whatsapp", "WhatsApp us", SITE.whatsapp, waLink(SITE.whatsapp, `Hi ${SITE.name}, I have a question.`)]] : []),
     ["mail", "Email us", SITE.orderEmail, `mailto:${SITE.orderEmail}`],
-    ["pin", "Visit us", SITE.address.join(", "), `https://maps.google.com/?q=${encodeURIComponent(SITE.address.join(", "))}`],
+    ...(SITE.address.length ? [["pin", "Visit us", SITE.address.join(", "), `https://maps.google.com/?q=${encodeURIComponent(SITE.address.join(", "))}`]] : []),
   ];
   return (
     <>
       <PageHero title="Contact Us" eyebrow="Get in touch" image="/images/holidaypark.jpg" sub="Book a viewing or ask us anything." />
-      <section className={`mx-auto -mt-16 grid max-w-7xl gap-5 px-5 md:grid-cols-2 [&>*]:min-w-0 ${cards.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+      <section className={`mx-auto -mt-16 grid max-w-7xl gap-5 px-5 md:grid-cols-2 [&>*]:min-w-0 ${cards.length > 3 ? "lg:grid-cols-4" : cards.length === 3 ? "lg:grid-cols-3" : ""}`}>
         {cards.map(([ic, t, v, href], i) => (
           <Reveal key={t} delay={i * 0.1}>
             <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="relative z-10 flex items-center gap-4 rounded-3xl bg-white p-6 shadow-xl transition hover:-translate-y-1">
@@ -55,7 +55,7 @@ export default function Contact() {
               </ul>
             </div>
           </div>
-          <iframe title="Map" className="min-h-72 flex-1 rounded-[2rem] border-0" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&z=10&output=embed`} />
+          {SITE.address.length > 0 && <iframe title="Map" className="min-h-72 flex-1 rounded-[2rem] border-0" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&z=10&output=embed`} />}
         </Reveal>
       </section>
     </>

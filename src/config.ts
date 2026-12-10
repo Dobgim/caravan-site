@@ -10,7 +10,7 @@ export const DEFAULT_SETTINGS: Settings = {
   orderEmail: "support@affordablecaravansuk.com",
   phone: "", // optional - leave empty to show WhatsApp only
   whatsapp: "07784255067", // UK mobile; leave empty to hide the WhatsApp button
-  address: ["Unit 4, Meadow Lane Business Park", "Your Town", "AB1 2CD"],
+  address: [],
   hours: [
     ["Mon - Fri", "9:00 - 17:30"],
     ["Saturday", "9:00 - 16:00"],

@@ -26,9 +26,9 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className="mb-4 text-lg text-white">Visit Us</h4>
-          <p className="flex gap-2 text-sm"><Icon name="pin" className="h-5 w-5 shrink-0 text-brass" /><span>{SITE.address.join(", ")}</span></p>
-          <ul className="mt-4 space-y-1 text-sm">
+          <h4 className="mb-4 text-lg text-white">{SITE.address.length ? "Visit Us" : "Opening Hours"}</h4>
+          {SITE.address.length > 0 && <p className="mb-4 flex gap-2 text-sm"><Icon name="pin" className="h-5 w-5 shrink-0 text-brass" /><span>{SITE.address.join(", ")}</span></p>}
+          <ul className="space-y-1 text-sm">
             {SITE.hours.map(([d, h]) => (
               <li key={d} className="flex justify-between gap-4"><span>{d}</span><span>{h}</span></li>
             ))}
