@@ -24,7 +24,7 @@ export default function Checkout() {
   const [agree, setAgree] = useState(false);
   const [sending, setSending] = useState(false);
   const [mailto, setMailto] = useState("");
-  const [ref] = useState(() => makeRef("RW"));
+  const [ref] = useState(() => makeRef("ACU"));
 
   if (!ready) return <BgShell image="/images/sennen.jpg"><div className="flex min-h-[70vh] items-center justify-center"><span className="h-10 w-10 animate-spin rounded-full border-4 border-brass border-t-transparent" /></div></BgShell>;
   if (items.length === 0 && !mailto) return <Navigate to="/basket" replace />;

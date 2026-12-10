@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { formatGBP } from "../../config";
 import { useData } from "../../context/DataContext";
 import * as store from "../../lib/store";
 import { uid, type Caravan, type CaravanStatus } from "../../lib/types";
 import Icon from "../../components/Icon";
+import QuickPrice from "../QuickPrice";
 import { Empty, IconBtn, Loading, PageHead, Pill, Segmented, useConfirm, useToast } from "../ui";
 
 const STATUSES: CaravanStatus[] = ["available", "reserved", "sold", "hidden"];
@@ -92,17 +92,19 @@ export default function CaravanList() {
         <div className="space-y-3">
           {shown.map((c) => (
             <div key={c.id} className="flex flex-col gap-3 rounded-3xl bg-white p-3 shadow-sm ring-1 ring-forest/5 sm:flex-row sm:items-center">
-              <Link to={`/admin/caravans/${c.id}`} className="flex min-w-0 flex-1 items-center gap-4">
+              <div className="flex min-w-0 flex-1 items-center gap-4">
+                <Link to={`/admin/caravans/${c.id}`} className="shrink-0">
                 <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-2xl bg-sand">
                   {c.images[0] ? <img src={c.images[0]} alt="" className="h-full w-full object-cover" style={{ objectPosition: c.focus }} /> : <Icon name="image" className="m-auto mt-6 h-8 w-8 text-forest/30" />}
                   {c.featured && <span className="absolute top-1.5 left-1.5 rounded-full bg-brass p-1 text-pine"><Icon name="star" fill className="h-3 w-3" /></span>}
                 </div>
+                </Link>
                 <div className="min-w-0">
-                  <p className="truncate font-display text-lg font-semibold text-forest">{c.name}</p>
+                  <Link to={`/admin/caravans/${c.id}`} className="block truncate font-display text-lg font-semibold text-forest hover:text-brass-2">{c.name}</Link>
                   <p className="text-sm text-muted">{c.year} / {c.berths} berth / {c.images.length} photo{c.images.length === 1 ? "" : "s"}</p>
-                  <p className="mt-0.5 font-semibold">{formatGBP(c.price)}</p>
+                  <div className="mt-1"><QuickPrice c={c} onSaved={(s) => setRows((r) => r?.map((x) => (x.id === s.id ? s : x)) ?? null)} /></div>
                 </div>
-              </Link>
+              </div>
               <div className="flex items-center justify-between gap-2 border-t border-forest/10 pt-2 sm:border-0 sm:pt-0">
                 <select value={c.status} onChange={(e) => setStatus(c, e.target.value as CaravanStatus)} className="rounded-full border border-forest/15 bg-cream px-3 py-2 text-xs font-semibold capitalize" aria-label="Status">
                   {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}

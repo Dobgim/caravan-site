@@ -5,6 +5,7 @@ import { telHref } from "../config";
 import { useSettings } from "../context/DataContext";
 import { useCart } from "../context/CartContext";
 import Icon from "./Icon";
+import { WhatsAppLogo, waLink } from "./WhatsApp";
 
 export const NAV = [
   { to: "/", label: "Home" },
@@ -23,8 +24,8 @@ export function Logo({ light = true }: { light?: boolean }) {
     <Link to="/" className="flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
       <img src="/favicon.svg" alt="" className="h-10 w-10" />
       <span className={`leading-none ${light ? "text-white" : "text-forest"}`}>
-        <span className="block font-display text-xl font-semibold">Roamwell</span>
-        <span className="block text-[10px] font-semibold uppercase tracking-[0.3em] text-brass">Caravans</span>
+        <span className="block font-display text-xl font-semibold">Affordable</span>
+        <span className="block text-[10px] font-semibold uppercase tracking-[0.3em] text-brass">Caravans UK</span>
       </span>
     </Link>
   );
@@ -54,6 +55,7 @@ export default function Header() {
           <span className="flex items-center gap-2"><Icon name="truck" className="h-4 w-4 text-brass" /> {SITE.deliveryNote}</span>
           <div className="flex items-center gap-6">
             <a href={`tel:${telHref(SITE.phone)}`} className="flex items-center gap-1.5 hover:text-brass"><Icon name="phone" className="h-3.5 w-3.5" /> {SITE.phone}</a>
+            {SITE.whatsapp && <a href={waLink(SITE.whatsapp)} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-brass"><WhatsAppLogo className="h-3.5 w-3.5" /> {SITE.whatsapp}</a>}
             <a href={`mailto:${SITE.orderEmail}`} className="flex items-center gap-1.5 hover:text-brass"><Icon name="mail" className="h-3.5 w-3.5" /> {SITE.orderEmail}</a>
           </div>
         </div>
@@ -108,6 +110,7 @@ export default function Header() {
                 </motion.div>
               ))}
               <a href={`tel:${telHref(SITE.phone)}`} className="mt-8 flex items-center gap-2 text-white/80"><Icon name="phone" className="h-4 w-4 text-brass" /> {SITE.phone}</a>
+              {SITE.whatsapp && <a href={waLink(SITE.whatsapp)} target="_blank" rel="noreferrer" className="mt-3 flex items-center gap-2 text-white/80"><WhatsAppLogo className="h-4 w-4 text-[#25D366]" /> WhatsApp {SITE.whatsapp}</a>}
             </nav>
           </motion.div>
         )}

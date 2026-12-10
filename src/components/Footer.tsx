@@ -4,6 +4,7 @@ import { useSettings } from "../context/DataContext";
 import { Logo, NAV } from "./Header";
 import Icon from "./Icon";
 import { PaymentStrip } from "./PaymentLogo";
+import { WhatsAppLogo, waLink } from "./WhatsApp";
 
 export default function Footer() {
   const SITE = useSettings();
@@ -36,6 +37,7 @@ export default function Footer() {
         <div>
           <h4 className="mb-4 text-lg text-white">Get in Touch</h4>
           <a href={`tel:${telHref(SITE.phone)}`} className="flex items-center gap-2 text-sm hover:text-brass"><Icon name="phone" className="h-4 w-4 text-brass" /> {SITE.phone}</a>
+          {SITE.whatsapp && <a href={waLink(SITE.whatsapp)} target="_blank" rel="noreferrer" className="mt-2 flex items-center gap-2 text-sm hover:text-brass"><WhatsAppLogo className="h-4 w-4 text-[#25D366]" /> {SITE.whatsapp}</a>}
           <a href={`mailto:${SITE.orderEmail}`} className="mt-2 flex items-center gap-2 text-sm hover:text-brass"><Icon name="mail" className="h-4 w-4 text-brass" /> {SITE.orderEmail}</a>
           <Link to="/contact-us" className="btn-brass mt-6">Book a Viewing</Link>
         </div>

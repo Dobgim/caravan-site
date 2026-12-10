@@ -5,23 +5,25 @@ import PageHero from "../components/PageHero";
 import Reveal from "../components/Reveal";
 import Icon from "../components/Icon";
 import EnquiryForm from "../components/EnquiryForm";
+import { WhatsAppLogo, waLink } from "../components/WhatsApp";
 
 export default function Contact() {
   const SITE = useSettings();
   const { caravans } = useData();
   const cards = [
     ["phone", "Call us", SITE.phone, `tel:${telHref(SITE.phone)}`],
+    ...(SITE.whatsapp ? [["whatsapp", "WhatsApp us", SITE.whatsapp, waLink(SITE.whatsapp, `Hi ${SITE.name}, I have a question.`)]] : []),
     ["mail", "Email us", SITE.orderEmail, `mailto:${SITE.orderEmail}`],
     ["pin", "Visit us", SITE.address.join(", "), `https://maps.google.com/?q=${encodeURIComponent(SITE.address.join(", "))}`],
   ];
   return (
     <>
       <PageHero title="Contact Us" eyebrow="Get in touch" image="/images/holidaypark.jpg" sub="Book a viewing or ask us anything." />
-      <section className="mx-auto -mt-16 grid max-w-7xl gap-5 px-5 md:grid-cols-3">
+      <section className={`mx-auto -mt-16 grid max-w-7xl gap-5 px-5 md:grid-cols-2 ${cards.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         {cards.map(([ic, t, v, href], i) => (
           <Reveal key={t} delay={i * 0.1}>
-            <a href={href} className="relative z-10 flex items-center gap-4 rounded-3xl bg-white p-6 shadow-xl transition hover:-translate-y-1">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-forest text-brass"><Icon name={ic} /></span>
+            <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="relative z-10 flex items-center gap-4 rounded-3xl bg-white p-6 shadow-xl transition hover:-translate-y-1">
+              <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${ic === "whatsapp" ? "bg-[#25D366] text-white" : "bg-forest text-brass"}`}>{ic === "whatsapp" ? <WhatsAppLogo className="h-6 w-6" /> : <Icon name={ic} />}</span>
               <span className="min-w-0"><span className="block text-xs uppercase tracking-wider text-muted">{t}</span><span className="block truncate font-semibold text-forest">{v}</span></span>
             </a>
           </Reveal>

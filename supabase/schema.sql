@@ -1,5 +1,5 @@
 -- =====================================================================
---  Roamwell Caravans - Supabase setup
+--  Affordable Caravans UK - Supabase setup
 --  Paste this whole file into Supabase > SQL Editor > New query > Run.
 --  Safe to run more than once.
 -- =====================================================================

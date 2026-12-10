@@ -5,11 +5,11 @@ import type { Settings } from "./lib/types";
 //  to Supabase you can change all of these at /admin/settings.
 // ---------------------------------------------------------------
 export const DEFAULT_SETTINGS: Settings = {
-  name: "Roamwell Caravans",
+  name: "Affordable Caravans UK",
   // Orders and enquiries are emailed here (via FormSubmit.co - click its one-time activation email).
   orderEmail: "orders@example.co.uk",
   phone: "01234 567890",
-  whatsapp: "", // e.g. 447700900123 - leave empty to hide
+  whatsapp: "07784255067", // UK mobile; leave empty to hide the WhatsApp button
   address: ["Unit 4, Meadow Lane Business Park", "Your Town", "AB1 2CD"],
   hours: [
     ["Mon - Fri", "9:00 - 17:30"],

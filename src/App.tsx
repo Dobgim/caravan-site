@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import CartDrawer from "./components/CartDrawer";
 import AddedNotice from "./components/AddedNotice";
+import { FloatingWhatsApp } from "./components/WhatsApp";
 import Home from "./pages/Home";
 import Caravans from "./pages/Caravans";
 import CaravanDetail from "./pages/CaravanDetail";
@@ -70,6 +71,7 @@ export default function App() {
       <Header />
       <CartDrawer />
       <AddedNotice />
+      <FloatingWhatsApp />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           {routes.map(([path, el]) => <Route key={path} path={path} element={<Page>{el}</Page>} />)}

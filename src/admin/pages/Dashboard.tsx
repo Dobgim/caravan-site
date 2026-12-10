@@ -4,6 +4,7 @@ import { formatGBP } from "../../config";
 import * as store from "../../lib/store";
 import type { Caravan, Enquiry, Order, Review } from "../../lib/types";
 import Icon from "../../components/Icon";
+import QuickPrice from "../QuickPrice";
 import { Card, Empty, fmtDate, Loading, PageHead, Pill } from "../ui";
 
 export default function Dashboard() {
@@ -71,6 +72,32 @@ export default function Dashboard() {
           )}
         </Card>
       </div>
+
+      <Card className="mt-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-semibold text-forest">Your caravans</h2>
+            <p className="text-xs text-muted">Tap a price to change it. It saves when you press Enter or tap away.</p>
+          </div>
+          <Link to="/admin/caravans" className="text-sm font-semibold text-brass-2">Manage all</Link>
+        </div>
+        {d.c.length === 0 ? <Empty icon="tag" text="No caravans yet." action={<Link to="/admin/caravans/new" className="btn-brass">Add a caravan</Link>} /> : (
+          <ul className="divide-y divide-forest/10">
+            {d.c.map((c) => (
+              <li key={c.id} className="flex items-center gap-3 py-3">
+                <Link to={`/admin/caravans/${c.id}`} className="h-14 w-20 shrink-0 overflow-hidden rounded-xl bg-sand">
+                  {c.images[0] && <img src={c.images[0]} alt="" className="h-full w-full object-cover" style={{ objectPosition: c.focus }} />}
+                </Link>
+                <div className="min-w-0 flex-1">
+                  <Link to={`/admin/caravans/${c.id}`} className="block truncate font-semibold text-forest hover:text-brass-2">{c.name}</Link>
+                  <div className="mt-0.5 flex items-center gap-2 text-xs text-muted"><span className="whitespace-nowrap">{c.year} / {c.berths} berth</span><span className="hidden sm:inline-flex"><Pill v={c.status} /></span></div>
+                </div>
+                <QuickPrice c={c} onSaved={(s) => setD((x) => x && { ...x, c: x.c.map((y) => (y.id === s.id ? s : y)) })} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
 
       <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[["plus", "Add caravan", "/admin/caravans/new"], ["image", "Upload to gallery", "/admin/gallery"], ["star", "Add a review", "/admin/reviews"], ["cog", "Business details", "/admin/settings"]].map(([ic, t, to]) => (

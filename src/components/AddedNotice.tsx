@@ -6,7 +6,7 @@ import Icon from "./Icon";
 export default function AddedNotice() {
   const { justAdded, items, setDrawerOpen } = useCart();
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-[65] flex justify-center px-4">
+    <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[65] flex justify-center px-4 md:bottom-6">
       <AnimatePresence>
         {justAdded && (
           <motion.div key={justAdded.id} initial={{ opacity: 0, y: 30, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20 }} transition={{ type: "spring", damping: 24, stiffness: 300 }} className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-2xl bg-pine p-3 pr-4 text-white shadow-2xl">

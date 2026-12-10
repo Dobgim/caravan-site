@@ -29,7 +29,7 @@ function Sidebar({ user, onLogout, onNavigate }: { user: string; onLogout: () =>
     <div className="flex h-full flex-col bg-pine text-white">
       <div className="flex items-center gap-2.5 px-6 py-6">
         <img src="/favicon.svg" alt="" className="h-9 w-9" />
-        <span className="leading-none"><span className="block font-display text-lg font-semibold">Roamwell</span><span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-brass">Admin</span></span>
+        <span className="leading-none"><span className="block font-display text-lg font-semibold">Affordable Caravans UK</span><span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-brass">Admin</span></span>
       </div>
       <nav className="flex-1 space-y-1 px-3">
         {NAV.map((n) => (

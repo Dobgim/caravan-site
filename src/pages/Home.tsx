@@ -119,7 +119,7 @@ function WhyUs() {
         </Reveal>}
       </div>
       <div>
-        <SectionTitle eyebrow="Why Roamwell" title="Buy with total confidence" sub="Every caravan is inspected before it reaches our forecourt." />
+        <SectionTitle eyebrow="Why choose us" title="Buy with total confidence" sub="Every caravan is inspected before it reaches our forecourt." />
         <ul className="space-y-5">
           {[
             ["Habitation checked", "Gas, electrics and water tested."],
