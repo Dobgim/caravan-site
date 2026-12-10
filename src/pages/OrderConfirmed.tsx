@@ -34,7 +34,7 @@ export default function OrderConfirmed() {
           </dl>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/" className="btn-forest">Back to Home</Link>
-            <a href={`tel:${telHref(SITE.phone)}`} className="btn-outline"><Icon name="phone" className="h-4 w-4" /> {SITE.phone}</a>
+            {SITE.phone && <a href={`tel:${telHref(SITE.phone)}`} className="btn-outline"><Icon name="phone" className="h-4 w-4" /> {SITE.phone}</a>}
           </div>
         </motion.div>
       </div>

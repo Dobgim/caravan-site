@@ -38,7 +38,7 @@ export default function SettingsAdmin({ user }: { user: string }) {
           <div className="grid gap-4">
             <label><span className="label">Business name</span><input value={s.name} onChange={up("name")} className="field" /></label>
             <label><span className="label">Order email (orders and enquiries go here)</span><input type="email" required value={s.orderEmail} onChange={up("orderEmail")} className="field" /></label>
-            <label><span className="label">Phone</span><input type="tel" value={s.phone} onChange={up("phone")} className="field" /></label>
+            <label><span className="label">Phone (optional, leave empty to show WhatsApp only)</span><input type="tel" value={s.phone} onChange={up("phone")} className="field" /></label>
             <label><span className="label">WhatsApp number (optional, e.g. 447700900123)</span><input inputMode="numeric" value={s.whatsapp} onChange={up("whatsapp")} className="field" /></label>
             <label><span className="label">Company registration line (optional)</span><input value={s.companyNo} onChange={up("companyNo")} placeholder="Registered in England & Wales No. 01234567" className="field" /></label>
             <label><span className="label">Top bar message</span><input value={s.deliveryNote} onChange={up("deliveryNote")} className="field" /></label>

@@ -76,7 +76,7 @@ export default function CaravanDetail() {
             <button disabled={reserved} onClick={() => add(c.id)} className="btn-brass mt-7 w-full py-4 text-base">
               {reserved ? (c.status === "sold" ? "Sold" : "Currently Reserved") : has(c.id) ? <><Icon name="check" className="h-4 w-4" /> Added to Basket</> : <><Icon name="bag" className="h-4 w-4" /> Add to Basket</>}
             </button>
-            <a href={`tel:${telHref(SITE.phone)}`} className="btn-outline mt-3 w-full"><Icon name="phone" className="h-4 w-4" /> Call to Book a Viewing</a>
+            {SITE.phone && <a href={`tel:${telHref(SITE.phone)}`} className="btn-outline mt-3 w-full"><Icon name="phone" className="h-4 w-4" /> Call to Book a Viewing</a>}
             {SITE.whatsapp && <a href={waLink(SITE.whatsapp, `Hi, is the ${c.name} (${c.year}, ${formatGBP(c.price)}) still available? ${window.location.href}`)} target="_blank" rel="noreferrer" className="btn mt-3 w-full bg-[#25D366] text-white hover:bg-[#1ebe5b]"><WhatsAppLogo className="h-4 w-4" /> Ask on WhatsApp</a>}
             <PaymentStrip className="mt-6 justify-center" />
           </motion.div>

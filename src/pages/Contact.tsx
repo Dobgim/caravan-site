@@ -11,7 +11,7 @@ export default function Contact() {
   const SITE = useSettings();
   const { caravans } = useData();
   const cards = [
-    ["phone", "Call us", SITE.phone, `tel:${telHref(SITE.phone)}`],
+    ...(SITE.phone ? [["phone", "Call us", SITE.phone, `tel:${telHref(SITE.phone)}`]] : []),
     ...(SITE.whatsapp ? [["whatsapp", "WhatsApp us", SITE.whatsapp, waLink(SITE.whatsapp, `Hi ${SITE.name}, I have a question.`)]] : []),
     ["mail", "Email us", SITE.orderEmail, `mailto:${SITE.orderEmail}`],
     ["pin", "Visit us", SITE.address.join(", "), `https://maps.google.com/?q=${encodeURIComponent(SITE.address.join(", "))}`],

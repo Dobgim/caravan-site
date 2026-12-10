@@ -5,7 +5,7 @@ The admin lives at **`/admin`** (for example `https://your-site.vercel.app/admin
 The website is connected to the Supabase project **caravan** (`zwbeooiunzylwyealwdy`, region eu-west-1).
 Every caravan, photo, order, enquiry, review and setting is stored there in the cloud, so the admin works the same from any phone or computer.
 
-- **Admin login:** `admin@example.com` (the password was given to you separately). Change it under **Admin > Settings > Account**.
+- **Admin login:** `support@affordablecaravansuk.com` (password kept privately, not in this repo). Change it under **Admin > Settings > Account**.
 - **Photos** are saved in the `media` storage bucket.
 - **Public sign-ups are off**, and only emails listed in the `admins` table can change anything.
 - Nothing needs setting in Vercel. The project URL and publishable key are built in (`src/lib/store.ts`). The publishable key is safe to be public; the security rules in `supabase/schema.sql` protect the data.
@@ -18,7 +18,7 @@ Paste [`supabase/schema.sql`](supabase/schema.sql) into **Supabase > SQL Editor*
 
 1. In **Authentication > Users**, create a user with your email (tick **Auto Confirm User**).
 2. In the **SQL Editor**, run `insert into public.admins (email) values ('your@email.com');`
-3. Optionally delete the `admin@example.com` user and its row in `admins`.
+3. Optionally remove the old user and its row in `admins`.
 
 ## What you can do in the admin
 

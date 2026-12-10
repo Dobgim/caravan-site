@@ -54,7 +54,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2">
           <span className="flex items-center gap-2"><Icon name="truck" className="h-4 w-4 text-brass" /> {SITE.deliveryNote}</span>
           <div className="flex items-center gap-6">
-            <a href={`tel:${telHref(SITE.phone)}`} className="flex items-center gap-1.5 hover:text-brass"><Icon name="phone" className="h-3.5 w-3.5" /> {SITE.phone}</a>
+            {SITE.phone && <a href={`tel:${telHref(SITE.phone)}`} className="flex items-center gap-1.5 hover:text-brass"><Icon name="phone" className="h-3.5 w-3.5" /> {SITE.phone}</a>}
             {SITE.whatsapp && <a href={waLink(SITE.whatsapp)} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-brass"><WhatsAppLogo className="h-3.5 w-3.5" /> {SITE.whatsapp}</a>}
             <a href={`mailto:${SITE.orderEmail}`} className="flex items-center gap-1.5 hover:text-brass"><Icon name="mail" className="h-3.5 w-3.5" /> {SITE.orderEmail}</a>
           </div>
@@ -109,8 +109,8 @@ export default function Header() {
                   </NavLink>
                 </motion.div>
               ))}
-              <a href={`tel:${telHref(SITE.phone)}`} className="mt-8 flex items-center gap-2 text-white/80"><Icon name="phone" className="h-4 w-4 text-brass" /> {SITE.phone}</a>
-              {SITE.whatsapp && <a href={waLink(SITE.whatsapp)} target="_blank" rel="noreferrer" className="mt-3 flex items-center gap-2 text-white/80"><WhatsAppLogo className="h-4 w-4 text-[#25D366]" /> WhatsApp {SITE.whatsapp}</a>}
+              {SITE.phone && <a href={`tel:${telHref(SITE.phone)}`} className="mt-8 flex items-center gap-2 text-white/80"><Icon name="phone" className="h-4 w-4 text-brass" /> {SITE.phone}</a>}
+              {SITE.whatsapp && <a href={waLink(SITE.whatsapp)} target="_blank" rel="noreferrer" className={`${SITE.phone ? "mt-3" : "mt-8"} flex items-center gap-2 text-white/80`}><WhatsAppLogo className="h-4 w-4 text-[#25D366]" /> WhatsApp {SITE.whatsapp}</a>}
             </nav>
           </motion.div>
         )}

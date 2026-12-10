@@ -7,8 +7,8 @@ import type { Settings } from "./lib/types";
 export const DEFAULT_SETTINGS: Settings = {
   name: "Affordable Caravans UK",
   // Orders and enquiries are emailed here (via FormSubmit.co - click its one-time activation email).
-  orderEmail: "orders@example.co.uk",
-  phone: "01234 567890",
+  orderEmail: "support@affordablecaravansuk.com",
+  phone: "", // optional - leave empty to show WhatsApp only
   whatsapp: "07784255067", // UK mobile; leave empty to hide the WhatsApp button
   address: ["Unit 4, Meadow Lane Business Park", "Your Town", "AB1 2CD"],
   hours: [
