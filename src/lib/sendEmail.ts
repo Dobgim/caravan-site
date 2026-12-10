@@ -1,20 +1,16 @@
-import { SITE } from "../config";
-
 export type EmailResult = { ok: true } | { ok: false; mailto: string };
 
 /**
- * Sends a form to the business inbox through FormSubmit.co (no backend needed).
- * If that fails (offline, not yet activated), returns a mailto link so the
- * customer can send the same details from their own email app.
+ * Emails a form to the business inbox through FormSubmit.co (no backend needed).
+ * On failure returns a mailto link so the customer can send it from their own email app.
  */
-export async function sendEmail(subject: string, fields: Record<string, string>, replyTo?: string): Promise<EmailResult> {
+export async function sendEmail(to: string, subject: string, fields: Record<string, string>, replyTo?: string): Promise<EmailResult> {
   const body = Object.entries(fields)
     .map(([k, v]) => `${k}: ${v}`)
     .join("\n");
-  const mailto = `mailto:${SITE.orderEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
+  const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${SITE.orderEmail}`, {
+    const res = await fetch(`https://formsubmit.co/ajax/${to}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ _subject: subject, _template: "table", _captcha: "false", ...(replyTo ? { _replyto: replyTo } : {}), ...fields }),

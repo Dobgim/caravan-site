@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { gallery } from "../data/content";
+import { useData } from "../context/DataContext";
 import PageHero from "../components/PageHero";
 import Icon from "../components/Icon";
 
-const tags = ["All", "Stock", "On site", "On the road", "Places"];
 
 export default function Gallery() {
+  const { gallery } = useData();
+  const tags = ["All", ...Array.from(new Set(gallery.map((g) => g.tag).filter(Boolean)))];
   const [tag, setTag] = useState("All");
   const [open, setOpen] = useState<number | null>(null);
   const list = gallery.filter((g) => tag === "All" || g.tag === tag);
@@ -36,7 +37,7 @@ export default function Gallery() {
         <motion.div layout className="columns-1 gap-5 sm:columns-2 lg:columns-3">
           <AnimatePresence>
             {list.map((g, n) => (
-              <motion.button layout key={g.src} onClick={() => setOpen(n)} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.4 }} className="group relative mb-5 block w-full overflow-hidden rounded-3xl break-inside-avoid">
+              <motion.button layout key={g.id} onClick={() => setOpen(n)} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.4 }} className="group relative mb-5 block w-full overflow-hidden rounded-3xl break-inside-avoid">
                 <img src={g.src} alt={g.caption} loading="lazy" className={`w-full object-cover transition duration-700 group-hover:scale-105 ${n % 3 === 0 ? "aspect-[3/4]" : "aspect-[4/3]"}`} />
                 <div className="absolute inset-0 flex items-end bg-gradient-to-t from-pine/80 to-transparent p-5 opacity-0 transition duration-500 group-hover:opacity-100">
                   <span className="text-left"><span className="block text-xs uppercase tracking-wider text-brass">{g.tag}</span><span className="font-display text-xl text-white">{g.caption}</span></span>

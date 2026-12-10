@@ -2,13 +2,14 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { formatGBP } from "../config";
 import { useCart } from "../context/CartContext";
-import type { Caravan } from "../data/caravans";
+import type { Caravan } from "../lib/types";
 import Icon from "./Icon";
 
 export default function CaravanCard({ c, i = 0 }: { c: Caravan; i?: number }) {
   const { add, has } = useCart();
-  const inBasket = has(c.slug);
-  const reserved = c.status === "reserved";
+  const inBasket = has(c.id);
+  const reserved = c.status !== "available";
+  const statusLabel = c.status === "sold" ? "Sold" : "Reserved";
   return (
     <motion.article
       layout
@@ -23,7 +24,7 @@ export default function CaravanCard({ c, i = 0 }: { c: Caravan; i?: number }) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-60" />
         <div className="absolute top-4 left-4 flex gap-2">
           {c.badge && <span className="rounded-full bg-brass px-3 py-1 text-xs font-semibold text-pine">{c.badge}</span>}
-          {reserved && <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-forest">Reserved</span>}
+          {reserved && <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-forest">{statusLabel}</span>}
         </div>
         <span className="absolute bottom-4 left-4 font-display text-2xl font-semibold text-white">{formatGBP(c.price)}</span>
       </Link>
@@ -37,8 +38,8 @@ export default function CaravanCard({ c, i = 0 }: { c: Caravan; i?: number }) {
         </div>
         <div className="mt-5 flex gap-3 pt-1">
           <Link to={`/caravans-for-sale/${c.slug}`} className="btn-outline flex-1 px-4">Details</Link>
-          <button disabled={reserved} onClick={() => add(c.slug)} className={`${inBasket ? "btn-forest" : "btn-brass"} flex-1 px-4`}>
-            {reserved ? "Reserved" : inBasket ? <><Icon name="check" className="h-4 w-4" /> In Basket</> : "Add to Basket"}
+          <button disabled={reserved} onClick={() => add(c.id)} className={`${inBasket ? "btn-forest" : "btn-brass"} flex-1 px-4`}>
+            {reserved ? statusLabel : inBasket ? <><Icon name="check" className="h-4 w-4" /> In Basket</> : "Add to Basket"}
           </button>
         </div>
       </div>

@@ -1,19 +1,21 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { caravans, type Caravan } from "../data/caravans";
+import type { Caravan } from "../lib/types";
+import { useData } from "./DataContext";
 
 type CartCtx = {
   items: Caravan[];
-  add: (slug: string) => void;
-  remove: (slug: string) => void;
+  add: (id: string) => void;
+  remove: (id: string) => void;
   clear: () => void;
-  has: (slug: string) => boolean;
+  has: (id: string) => boolean;
   total: number;
+  ready: boolean;
   drawerOpen: boolean;
   setDrawerOpen: (v: boolean) => void;
 };
 
 const Ctx = createContext<CartCtx | null>(null);
-const KEY = "roamwell-basket";
+const KEY = "roamwell-basket-v2";
 
 function load(): string[] {
   try {
@@ -25,34 +27,36 @@ function load(): string[] {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [slugs, setSlugs] = useState<string[]>(load);
+  const { caravans, loading } = useData();
+  const [ids, setIds] = useState<string[]>(load);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify(slugs));
+      localStorage.setItem(KEY, JSON.stringify(ids));
     } catch {
       /* storage unavailable */
     }
-  }, [slugs]);
+  }, [ids]);
 
   const value = useMemo<CartCtx>(() => {
-    const items = slugs.map((s) => caravans.find((c) => c.slug === s)).filter(Boolean) as Caravan[];
+    // sold, hidden or deleted caravans drop out of the basket automatically
+    const items = ids.map((id) => caravans.find((c) => c.id === id)).filter((c): c is Caravan => !!c && c.status === "available");
     return {
       items,
-      // each caravan is a single unit, so quantity is always one
-      add: (slug) => {
-        setSlugs((s) => (s.includes(slug) ? s : [...s, slug]));
+      add: (id) => {
+        setIds((s) => (s.includes(id) ? s : [...s, id]));
         setDrawerOpen(true);
       },
-      remove: (slug) => setSlugs((s) => s.filter((x) => x !== slug)),
-      clear: () => setSlugs([]),
-      has: (slug) => slugs.includes(slug),
+      remove: (id) => setIds((s) => s.filter((x) => x !== id)),
+      clear: () => setIds([]),
+      has: (id) => ids.includes(id),
       total: items.reduce((n, c) => n + c.price, 0),
+      ready: !loading,
       drawerOpen,
       setDrawerOpen,
     };
-  }, [slugs, drawerOpen]);
+  }, [ids, caravans, loading, drawerOpen]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

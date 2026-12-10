@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { caravans } from "../data/caravans";
-import { gallery, reviews, services } from "../data/content";
+import { services } from "../data/content";
+import { useData } from "../context/DataContext";
 import CaravanCard from "../components/CaravanCard";
 import Icon from "../components/Icon";
 import Reveal from "../components/Reveal";
@@ -101,6 +101,8 @@ function Stats() {
 }
 
 function WhyUs() {
+  const { reviews } = useData();
+  const avg = reviews.length ? (reviews.reduce((n, r) => n + r.rating, 0) / reviews.length).toFixed(1) : "";
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
@@ -110,11 +112,11 @@ function WhyUs() {
         <div className="aspect-[4/5] overflow-hidden rounded-[2rem]">
           <motion.img style={{ y, scale: 1.18 }} src="/images/kampa.jpg" alt="Touring caravan with awning" className="h-full w-full object-cover" />
         </div>
-        <Reveal delay={0.2} className="absolute right-4 -bottom-8 w-56 rounded-3xl bg-forest p-6 text-white shadow-2xl md:-right-10">
-          <p className="font-display text-5xl font-semibold text-brass">4.9</p>
+        {avg && <Reveal delay={0.2} className="absolute right-4 -bottom-8 w-56 rounded-3xl bg-forest p-6 text-white shadow-2xl md:-right-10">
+          <p className="font-display text-5xl font-semibold text-brass">{avg}</p>
           <Stars n={5} />
           <p className="mt-2 text-sm text-white/75">Average customer rating</p>
-        </Reveal>
+        </Reveal>}
       </div>
       <div>
         <SectionTitle eyebrow="Why Roamwell" title="Buy with total confidence" sub="Every caravan is inspected before it reaches our forecourt." />
@@ -138,6 +140,8 @@ function WhyUs() {
 }
 
 function Featured() {
+  const { caravans } = useData();
+  if (!caravans.length) return null;
   return (
     <section className="bg-sand/60 py-28">
       <div className="mx-auto max-w-7xl px-5">
@@ -146,7 +150,7 @@ function Featured() {
           <Reveal className="mb-12"><Link to="/caravans-for-sale" className="btn-outline">View All Stock <Icon name="arrow" className="h-4 w-4" /></Link></Reveal>
         </div>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {caravans.slice(0, 6).map((c, i) => <CaravanCard key={c.slug} c={c} i={i} />)}
+          {caravans.slice(0, 6).map((c, i) => <CaravanCard key={c.id} c={c} i={i} />)}
         </div>
       </div>
     </section>
@@ -192,12 +196,15 @@ function SellBanner() {
 }
 
 function ReviewsSlider() {
+  const { reviews } = useData();
   const [i, setI] = useState(0);
   useEffect(() => {
+    if (!reviews.length) return;
     const t = setInterval(() => setI((n) => (n + 1) % reviews.length), 5000);
     return () => clearInterval(t);
-  }, []);
-  const r = reviews[i];
+  }, [reviews.length]);
+  const r = reviews[i % Math.max(reviews.length, 1)];
+  if (!r) return null;
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-28 lg:grid-cols-[1fr_1.2fr]">
       <div>
@@ -227,7 +234,9 @@ function ReviewsSlider() {
 }
 
 function GalleryMarquee() {
+  const { gallery } = useData();
   const imgs = gallery.slice(0, 8);
+  if (imgs.length < 3) return null;
   return (
     <section className="overflow-hidden bg-pine py-16">
       <div className="marquee flex w-max gap-5">

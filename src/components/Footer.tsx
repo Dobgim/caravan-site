@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
-import { SITE } from "../config";
+import { telHref } from "../config";
+import { useSettings } from "../context/DataContext";
 import { Logo, NAV } from "./Header";
 import Icon from "./Icon";
 import { PaymentStrip } from "./PaymentLogo";
 
 export default function Footer() {
+  const SITE = useSettings();
   return (
     <footer className="relative overflow-hidden bg-pine text-white/75">
       <img src="/images/dales-nov.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-10" />
@@ -33,7 +35,7 @@ export default function Footer() {
         </div>
         <div>
           <h4 className="mb-4 text-lg text-white">Get in Touch</h4>
-          <a href={`tel:${SITE.phoneHref}`} className="flex items-center gap-2 text-sm hover:text-brass"><Icon name="phone" className="h-4 w-4 text-brass" /> {SITE.phone}</a>
+          <a href={`tel:${telHref(SITE.phone)}`} className="flex items-center gap-2 text-sm hover:text-brass"><Icon name="phone" className="h-4 w-4 text-brass" /> {SITE.phone}</a>
           <a href={`mailto:${SITE.orderEmail}`} className="mt-2 flex items-center gap-2 text-sm hover:text-brass"><Icon name="mail" className="h-4 w-4 text-brass" /> {SITE.orderEmail}</a>
           <Link to="/contact-us" className="btn-brass mt-6">Book a Viewing</Link>
         </div>

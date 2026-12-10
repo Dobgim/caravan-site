@@ -1,12 +1,14 @@
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { formatGBP, SITE } from "../config";
+import { formatGBP, telHref } from "../config";
+import { useSettings } from "../context/DataContext";
 import BgShell from "../components/BgShell";
 import Icon from "../components/Icon";
 
 type Order = { ref: string; name: string; email: string; method: string; total: number; items: string[] };
 
 export default function OrderConfirmed() {
+  const SITE = useSettings();
   const order = useLocation().state as Order | null;
   if (!order) return <Navigate to="/" replace />;
   return (
@@ -26,7 +28,7 @@ export default function OrderConfirmed() {
           </dl>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/" className="btn-forest">Back to Home</Link>
-            <a href={`tel:${SITE.phoneHref}`} className="btn-outline"><Icon name="phone" className="h-4 w-4" /> {SITE.phone}</a>
+            <a href={`tel:${telHref(SITE.phone)}`} className="btn-outline"><Icon name="phone" className="h-4 w-4" /> {SITE.phone}</a>
           </div>
         </motion.div>
       </div>

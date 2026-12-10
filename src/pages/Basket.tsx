@@ -26,7 +26,7 @@ export default function Basket() {
             <div className="space-y-4">
               <AnimatePresence>
                 {items.map((c, i) => (
-                  <motion.div key={c.slug} layout initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 60 }} transition={{ delay: i * 0.05 }} className="glass flex flex-col gap-5 rounded-3xl p-4 sm:flex-row">
+                  <motion.div key={c.id} layout initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 60 }} transition={{ delay: i * 0.05 }} className="glass flex flex-col gap-5 rounded-3xl p-4 sm:flex-row">
                     <img src={c.images[0]} alt={c.name} className="h-40 w-full rounded-2xl object-cover sm:h-32 sm:w-44" style={{ objectPosition: c.focus }} />
                     <div className="flex flex-1 flex-col">
                       <p className="text-xs font-semibold uppercase tracking-wider text-brass-2">{c.year} / {c.berths} berth / {c.length}</p>
@@ -34,7 +34,7 @@ export default function Basket() {
                       <p className="text-sm text-muted">{c.layout}</p>
                       <div className="mt-auto flex items-center justify-between pt-3">
                         <span className="font-display text-2xl font-semibold">{formatGBP(c.price)}</span>
-                        <button onClick={() => remove(c.slug)} className="flex items-center gap-1.5 text-sm text-muted hover:text-red-700"><Icon name="trash" className="h-4 w-4" /> Remove</button>
+                        <button onClick={() => remove(c.id)} className="flex items-center gap-1.5 text-sm text-muted hover:text-red-700"><Icon name="trash" className="h-4 w-4" /> Remove</button>
                       </div>
                     </div>
                   </motion.div>
@@ -45,7 +45,7 @@ export default function Basket() {
             <motion.aside initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="glass self-start rounded-[2rem] p-8">
               <h2 className="text-2xl font-semibold text-forest">Order summary</h2>
               <div className="mt-6 space-y-3 text-sm">
-                {items.map((c) => <div key={c.slug} className="flex justify-between gap-4"><span className="text-muted">{c.name}</span><span>{formatGBP(c.price)}</span></div>)}
+                {items.map((c) => <div key={c.id} className="flex justify-between gap-4"><span className="text-muted">{c.name}</span><span>{formatGBP(c.price)}</span></div>)}
                 <div className="flex justify-between"><span className="text-muted">Delivery</span><span>Quoted by our team</span></div>
               </div>
               <div className="mt-5 flex justify-between border-t border-forest/10 pt-5 text-xl"><span className="font-semibold">Total</span><span className="font-display font-semibold">{formatGBP(total)}</span></div>

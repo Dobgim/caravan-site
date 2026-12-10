@@ -25,14 +25,14 @@ export default function CartDrawer() {
                 </div>
               )}
               {items.map((c) => (
-                <motion.div layout key={c.slug} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex gap-4 rounded-2xl bg-white p-3 shadow-sm">
+                <motion.div layout key={c.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex gap-4 rounded-2xl bg-white p-3 shadow-sm">
                   <img src={c.images[0]} alt={c.name} className="h-20 w-24 rounded-xl object-cover" style={{ objectPosition: c.focus }} />
                   <div className="flex-1">
                     <p className="font-display text-lg leading-tight text-forest">{c.name}</p>
                     <p className="text-xs text-muted">{c.year} / {c.berths} berth</p>
                     <p className="mt-1 font-semibold">{formatGBP(c.price)}</p>
                   </div>
-                  <button onClick={() => remove(c.slug)} className="self-start p-1 text-muted hover:text-red-700" aria-label={`Remove ${c.name}`}><Icon name="trash" className="h-4 w-4" /></button>
+                  <button onClick={() => remove(c.id)} className="self-start p-1 text-muted hover:text-red-700" aria-label={`Remove ${c.name}`}><Icon name="trash" className="h-4 w-4" /></button>
                 </motion.div>
               ))}
             </div>

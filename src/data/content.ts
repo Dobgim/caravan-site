@@ -1,5 +1,6 @@
-// Sample reviews - replace with genuine customer reviews before launch.
-export const reviews = [
+// Seed content for demo mode. With Supabase connected, reviews and gallery are managed in /admin.
+import type { GalleryItem, Review } from "../lib/types";
+const reviewSeed = [
   { name: "Claire H.", town: "Harrogate", rating: 5, text: "Smooth from first call to delivery. The caravan was exactly as described." },
   { name: "Mark & Jo", town: "Bristol", rating: 5, text: "Honest advice, no pressure. Handover took an hour and covered everything." },
   { name: "David P.", town: "Leeds", rating: 5, text: "Fair part-exchange price and the van arrived spotless." },
@@ -19,7 +20,7 @@ export const services = [
   { key: "storage", title: "Secure Storage", text: "Gated, monitored storage on hardstanding.", image: "/images/holidaypark.jpg" },
 ];
 
-export const gallery = [
+const gallerySeed = [
   { src: "/images/quasar3.jpg", caption: "Lunar Quasar", tag: "Stock" },
   { src: "/images/ingleborough.jpg", caption: "Yorkshire Dales", tag: "Places" },
   { src: "/images/kampa.jpg", caption: "Pitched with awning", tag: "On site" },
@@ -37,3 +38,6 @@ export const gallery = [
   { src: "/images/lewes.jpg", caption: "1970s classic", tag: "Stock" },
   { src: "/images/dales-nov.jpg", caption: "November morning", tag: "Places" },
 ];
+
+export const reviews: Review[] = reviewSeed.map((r, i) => ({ ...r, id: `review-${i + 1}`, approved: true }));
+export const gallery: GalleryItem[] = gallerySeed.map((g, i) => ({ ...g, id: `gallery-${i + 1}`, sort: i + 1 }));

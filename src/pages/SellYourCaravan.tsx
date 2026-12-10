@@ -26,6 +26,7 @@ export default function SellYourCaravan() {
             <p className="eyebrow flex items-center gap-2"><Icon name="pound" className="h-4 w-4" /> Free valuation</p>
             <h2 className="mt-2 mb-8 text-3xl font-semibold text-forest">Your caravan details</h2>
             <EnquiryForm
+              kind="Valuation"
               subject="Caravan valuation request"
               button="Request My Valuation"
               fields={[

@@ -1,13 +1,16 @@
-import { SITE } from "../config";
-import { caravans } from "../data/caravans";
+import { telHref } from "../config";
+import { useSettings } from "../context/DataContext";
+import { useData } from "../context/DataContext";
 import PageHero from "../components/PageHero";
 import Reveal from "../components/Reveal";
 import Icon from "../components/Icon";
 import EnquiryForm from "../components/EnquiryForm";
 
 export default function Contact() {
+  const SITE = useSettings();
+  const { caravans } = useData();
   const cards = [
-    ["phone", "Call us", SITE.phone, `tel:${SITE.phoneHref}`],
+    ["phone", "Call us", SITE.phone, `tel:${telHref(SITE.phone)}`],
     ["mail", "Email us", SITE.orderEmail, `mailto:${SITE.orderEmail}`],
     ["pin", "Visit us", SITE.address.join(", "), `https://maps.google.com/?q=${encodeURIComponent(SITE.address.join(", "))}`],
   ];
@@ -28,6 +31,7 @@ export default function Contact() {
         <Reveal className="rounded-[2rem] bg-white p-8 shadow-sm md:p-10">
           <h2 className="mb-8 text-3xl font-semibold text-forest">Send us a message</h2>
           <EnquiryForm
+            kind="Contact"
             subject="Website enquiry"
             button="Send Message"
             fields={[

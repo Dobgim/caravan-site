@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { formatGBP, SITE } from "../config";
+import { formatGBP } from "../config";
+import { useSettings } from "../context/DataContext";
 import { useCart } from "../context/CartContext";
 import { makeRef, sendEmail } from "../lib/sendEmail";
+import { submit } from "../lib/store";
+import { uid } from "../lib/types";
 import BgShell from "../components/BgShell";
 import Icon from "../components/Icon";
 import { paymentMethods, type PaymentId } from "../components/PaymentLogo";
@@ -12,7 +15,8 @@ type Details = { name: string; email: string; phone: string; postcode: string; f
 const steps = ["Your Details", "Payment Method", "Review & Send"];
 
 export default function Checkout() {
-  const { items, total, clear } = useCart();
+  const SITE = useSettings();
+  const { items, total, clear, ready } = useCart();
   const nav = useNavigate();
   const [step, setStep] = useState(0);
   const [d, setD] = useState<Details>({ name: "", email: "", phone: "", postcode: "", fulfilment: "Collect from forecourt", notes: "" });
@@ -22,6 +26,7 @@ export default function Checkout() {
   const [mailto, setMailto] = useState("");
   const [ref] = useState(() => makeRef("RW"));
 
+  if (!ready) return <BgShell image="/images/sennen.jpg"><div className="flex min-h-[70vh] items-center justify-center"><span className="h-10 w-10 animate-spin rounded-full border-4 border-brass border-t-transparent" /></div></BgShell>;
   if (items.length === 0 && !mailto) return <Navigate to="/basket" replace />;
 
   const method = paymentMethods.find((p) => p.id === pay);
@@ -35,7 +40,19 @@ export default function Checkout() {
 
   const send = async () => {
     setSending(true);
+    let saved = false;
+    try {
+      await submit("orders", {
+        id: uid(), ref, name: d.name, email: d.email, phone: d.phone, postcode: d.postcode, fulfilment: d.fulfilment,
+        payment: method?.label ?? "", items: items.map((c) => ({ id: c.id, name: c.name, year: c.year, price: c.price })),
+        total, notes: d.notes, status: "new",
+      });
+      saved = true;
+    } catch (err) {
+      console.error(err);
+    }
     const r = await sendEmail(
+      SITE.orderEmail,
       `New caravan order ${ref}`,
       {
         "Order reference": ref,
@@ -52,7 +69,7 @@ export default function Checkout() {
       d.email,
     );
     setSending(false);
-    if (r.ok) finish();
+    if (r.ok || saved) finish();
     else setMailto(r.mailto);
   };
 
@@ -161,7 +178,7 @@ export default function Checkout() {
             <p className="mt-1 text-xs text-muted">Ref {ref}</p>
             <div className="mt-5 space-y-4">
               {items.map((c) => (
-                <div key={c.slug} className="flex gap-3">
+                <div key={c.id} className="flex gap-3">
                   <img src={c.images[0]} alt="" className="h-14 w-18 rounded-lg object-cover" style={{ objectPosition: c.focus }} />
                   <div className="flex-1 text-sm"><p className="font-semibold text-forest">{c.name}</p><p className="text-muted">{c.year}</p></div>
                   <span className="text-sm font-semibold">{formatGBP(c.price)}</span>

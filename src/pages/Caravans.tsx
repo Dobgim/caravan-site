@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { caravans } from "../data/caravans";
+import { useData } from "../context/DataContext";
 import CaravanCard from "../components/CaravanCard";
 import PageHero from "../components/PageHero";
 import Icon from "../components/Icon";
@@ -13,6 +13,7 @@ const sorts = {
 };
 
 export default function Caravans() {
+  const { caravans, loading } = useData();
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState("");
   const berths = Number(params.get("berths") || 0);
@@ -31,7 +32,7 @@ export default function Caravans() {
     return caravans
       .filter((c) => (!berths || c.berths >= berths) && (!max || c.price <= max) && (!q || `${c.name} ${c.layout}`.toLowerCase().includes(q.toLowerCase())))
       .sort((a, b) => s.fn(a[s.key], b[s.key]));
-  }, [berths, max, q, sort]);
+  }, [caravans, berths, max, q, sort]);
 
   return (
     <>
@@ -57,10 +58,11 @@ export default function Caravans() {
         <p className="mb-6 text-sm text-muted">{list.length} caravan{list.length === 1 ? "" : "s"} found</p>
         <motion.div layout className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {list.map((c, i) => <CaravanCard key={c.slug} c={c} i={i} />)}
+            {list.map((c, i) => <CaravanCard key={c.id} c={c} i={i} />)}
           </AnimatePresence>
         </motion.div>
-        {list.length === 0 && (
+        {loading && <div className="flex justify-center py-20"><span className="h-10 w-10 animate-spin rounded-full border-4 border-brass border-t-transparent" /></div>}
+        {!loading && list.length === 0 && (
           <div className="rounded-3xl bg-white p-16 text-center">
             <p className="font-display text-2xl text-forest">No caravans match your search.</p>
             <button onClick={() => { setQ(""); setParams({}); }} className="btn-outline mt-6">Clear Filters</button>

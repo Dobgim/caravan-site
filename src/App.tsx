@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Header from "./components/Header";
@@ -19,6 +19,8 @@ import OrderConfirmed from "./pages/OrderConfirmed";
 import Credits from "./pages/Credits";
 import NotFound from "./pages/NotFound";
 
+const AdminApp = lazy(() => import("./admin/AdminApp"));
+
 function Page({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -37,6 +39,15 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [location.pathname]);
+  if (location.pathname === "/admin" || location.pathname.startsWith("/admin/")) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-cream" />}>
+        <Routes>
+          <Route path="/admin/*" element={<AdminApp />} />
+        </Routes>
+      </Suspense>
+    );
+  }
   const routes: [string, React.ReactNode][] = [
     ["/", <Home />],
     ["/caravans-for-sale", <Caravans />],

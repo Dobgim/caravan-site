@@ -1,25 +1,11 @@
-// Sample stock - replace with your real caravans (photos go in /public/images).
-export type Caravan = {
-  slug: string;
-  name: string;
-  year: number;
-  price: number;
-  berths: number;
-  layout: string;
-  axle: "Single" | "Twin";
-  length: string;
-  mtplm: number; // kg
-  condition: "Excellent" | "Very good" | "Good" | "Project";
-  images: string[];
-  focus?: string; // css object-position for the card image
-  summary: string;
-  features: string[];
-  badge?: string;
-  status: "available" | "reserved";
-};
+// Seed stock: shown in demo mode and loaded into Supabase by supabase/schema.sql.
+// Once Supabase is connected, manage caravans from /admin instead of this file.
+import type { Caravan } from "../lib/types";
 
 export const caravans: Caravan[] = [
   {
+    id: "bowmere-4-berth",
+    sort: 1,
     slug: "bowmere-4-berth",
     name: "Bowmere 4-Berth",
     year: 2008,
@@ -38,6 +24,8 @@ export const caravans: Caravan[] = [
     status: "available",
   },
   {
+    id: "lunar-quasar-fixed-bed",
+    sort: 2,
     slug: "lunar-quasar-fixed-bed",
     name: "Lunar Quasar Fixed Bed",
     year: 2021,
@@ -53,9 +41,12 @@ export const caravans: Caravan[] = [
     summary: "Nearly new with balance of warranty. Island bed, large wardrobe and Alde heating.",
     features: ["Alde wet heating", "Island bed", "Solar panel", "Tracker", "Smart TV point", "Remaining warranty"],
     badge: "Featured",
+    featured: true,
     status: "available",
   },
   {
+    id: "bailey-pageant-monarch-awning",
+    sort: 3,
     slug: "bailey-pageant-monarch-awning",
     name: "Bailey Pageant Monarch",
     year: 2004,
@@ -73,6 +64,8 @@ export const caravans: Caravan[] = [
     status: "available",
   },
   {
+    id: "bailey-pageant-monarch-2",
+    sort: 4,
     slug: "bailey-pageant-monarch-2",
     name: "Bailey Pageant Monarch S5",
     year: 2006,
@@ -90,6 +83,8 @@ export const caravans: Caravan[] = [
     status: "available",
   },
   {
+    id: "bailey-pageant-family",
+    sort: 5,
     slug: "bailey-pageant-family",
     name: "Bailey Pageant Champagne",
     year: 2007,
@@ -107,6 +102,8 @@ export const caravans: Caravan[] = [
     status: "reserved",
   },
   {
+    id: "compact-2-berth-tourer",
+    sort: 6,
     slug: "compact-2-berth-tourer",
     name: "Compact 2-Berth Tourer",
     year: 2019,
@@ -125,6 +122,8 @@ export const caravans: Caravan[] = [
     status: "available",
   },
   {
+    id: "lightweight-urban-tourer",
+    sort: 7,
     slug: "lightweight-urban-tourer",
     name: "Lightweight Urban Tourer",
     year: 2017,
@@ -142,6 +141,8 @@ export const caravans: Caravan[] = [
     status: "available",
   },
   {
+    id: "family-5-berth-tourer",
+    sort: 8,
     slug: "family-5-berth-tourer",
     name: "Family 5-Berth Tourer",
     year: 2012,
@@ -159,6 +160,8 @@ export const caravans: Caravan[] = [
     status: "available",
   },
   {
+    id: "retro-classic-project",
+    sort: 9,
     slug: "retro-classic-project",
     name: "Retro Classic 1970s",
     year: 1976,
@@ -178,4 +181,3 @@ export const caravans: Caravan[] = [
   },
 ];
 
-export const getCaravan = (slug?: string) => caravans.find((c) => c.slug === slug);

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { SITE } from "../config";
+import { telHref } from "../config";
+import { useSettings } from "../context/DataContext";
 import { useCart } from "../context/CartContext";
 import Icon from "./Icon";
 
@@ -17,6 +18,7 @@ export const NAV = [
 ];
 
 export function Logo({ light = true }: { light?: boolean }) {
+  const SITE = useSettings();
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
       <img src="/favicon.svg" alt="" className="h-10 w-10" />
@@ -29,6 +31,7 @@ export function Logo({ light = true }: { light?: boolean }) {
 }
 
 export default function Header() {
+  const SITE = useSettings();
   const { items, setDrawerOpen } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -50,7 +53,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2">
           <span className="flex items-center gap-2"><Icon name="truck" className="h-4 w-4 text-brass" /> {SITE.deliveryNote}</span>
           <div className="flex items-center gap-6">
-            <a href={`tel:${SITE.phoneHref}`} className="flex items-center gap-1.5 hover:text-brass"><Icon name="phone" className="h-3.5 w-3.5" /> {SITE.phone}</a>
+            <a href={`tel:${telHref(SITE.phone)}`} className="flex items-center gap-1.5 hover:text-brass"><Icon name="phone" className="h-3.5 w-3.5" /> {SITE.phone}</a>
             <a href={`mailto:${SITE.orderEmail}`} className="flex items-center gap-1.5 hover:text-brass"><Icon name="mail" className="h-3.5 w-3.5" /> {SITE.orderEmail}</a>
           </div>
         </div>
@@ -104,7 +107,7 @@ export default function Header() {
                   </NavLink>
                 </motion.div>
               ))}
-              <a href={`tel:${SITE.phoneHref}`} className="mt-8 flex items-center gap-2 text-white/80"><Icon name="phone" className="h-4 w-4 text-brass" /> {SITE.phone}</a>
+              <a href={`tel:${telHref(SITE.phone)}`} className="mt-8 flex items-center gap-2 text-white/80"><Icon name="phone" className="h-4 w-4 text-brass" /> {SITE.phone}</a>
             </nav>
           </motion.div>
         )}
