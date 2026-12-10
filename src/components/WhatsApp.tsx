@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useLocation } from "react-router-dom";
 import { useSettings } from "../context/DataContext";
 
 /** Official WhatsApp mark (Simple Icons), drawn inline so it can take any colour. */
@@ -22,7 +23,9 @@ export const waLink = (number: string, text?: string) =>
 /** Floating chat button, bottom-right on every public page. */
 export function FloatingWhatsApp() {
   const s = useSettings();
-  if (!s.whatsapp) return null;
+  const { pathname } = useLocation();
+  // hidden on checkout so it never covers the Place Order button
+  if (!s.whatsapp || pathname === "/checkout") return null;
   return (
     <motion.a
       href={waLink(s.whatsapp, `Hi ${s.name}, I have a question about your caravans.`)}

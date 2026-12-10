@@ -4,15 +4,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { formatGBP } from "../config";
 import { useSettings } from "../context/DataContext";
 import { useCart } from "../context/CartContext";
-import { makeRef, sendEmail } from "../lib/sendEmail";
+import { makeRef } from "../lib/sendEmail";
 import { submit } from "../lib/store";
 import { uid } from "../lib/types";
 import BgShell from "../components/BgShell";
 import Icon from "../components/Icon";
 import { paymentMethods, type PaymentId } from "../components/PaymentLogo";
+import { WhatsAppLogo, waLink } from "../components/WhatsApp";
 
 type Details = { name: string; email: string; phone: string; postcode: string; fulfilment: string; notes: string };
-const steps = ["Your Details", "Payment Method", "Review & Send"];
+const steps = ["Your Details", "Payment Method", "Place Order"];
 
 export default function Checkout() {
   const SITE = useSettings();
@@ -23,54 +24,53 @@ export default function Checkout() {
   const [pay, setPay] = useState<PaymentId | "">("");
   const [agree, setAgree] = useState(false);
   const [sending, setSending] = useState(false);
-  const [mailto, setMailto] = useState("");
   const [ref] = useState(() => makeRef("ACU"));
 
   if (!ready) return <BgShell image="/images/sennen.jpg"><div className="flex min-h-[70vh] items-center justify-center"><span className="h-10 w-10 animate-spin rounded-full border-4 border-brass border-t-transparent" /></div></BgShell>;
-  if (items.length === 0 && !mailto) return <Navigate to="/basket" replace />;
+  if (items.length === 0) return <Navigate to="/basket" replace />;
 
   const method = paymentMethods.find((p) => p.id === pay);
   const up = (k: keyof Details) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setD({ ...d, [k]: e.target.value });
 
-  const finish = () => {
-    const order = { ref, name: d.name, email: d.email, method: method?.label ?? "", total, items: items.map((c) => c.name) };
+  /** The order as a ready-to-send WhatsApp message. */
+  const message = () =>
+    [
+      `*New order ${ref}*`,
+      "",
+      ...items.map((c) => `- ${c.name} (${c.year}) ${formatGBP(c.price)}\n  ${window.location.origin}/caravans-for-sale/${c.slug}`),
+      `*Total: ${formatGBP(total)}*`,
+      "",
+      `Name: ${d.name}`,
+      `Phone: ${d.phone}`,
+      `Email: ${d.email}`,
+      d.postcode ? `Postcode: ${d.postcode.toUpperCase()}` : null,
+      `Collection / delivery: ${d.fulfilment}`,
+      `Payment method: ${method?.label ?? ""}`,
+      d.notes ? `Notes: ${d.notes}` : null,
+    ]
+      .filter((l) => l !== null)
+      .join("\n");
+
+  const placeOrder = async () => {
+    const url = waLink(SITE.whatsapp, message());
+    // On a computer open WhatsApp in a new tab (opened now, inside the tap, so it is not blocked);
+    // on a phone switch straight to the WhatsApp app.
+    const phone = window.matchMedia("(pointer: coarse)").matches;
+    const tab = phone ? null : window.open("about:blank", "_blank");
+    setSending(true);
+    // save to the admin dashboard, but never hold the customer up for more than 5 seconds
+    const save = submit("orders", {
+      id: uid(), ref, name: d.name, email: d.email, phone: d.phone, postcode: d.postcode.toUpperCase(), fulfilment: d.fulfilment,
+      payment: method?.label ?? "", items: items.map((c) => ({ id: c.id, name: c.name, year: c.year, price: c.price })),
+      total, notes: d.notes, status: "new",
+    }).catch((err) => console.error(err));
+    await Promise.race([save, new Promise((r) => setTimeout(r, 5000))]);
+
+    const order = { ref, name: d.name, email: d.email, method: method?.label ?? "", total, items: items.map((c) => c.name), whatsappUrl: url };
     clear();
     nav("/order-confirmed", { state: order, replace: true });
-  };
-
-  const send = async () => {
-    setSending(true);
-    let saved = false;
-    try {
-      await submit("orders", {
-        id: uid(), ref, name: d.name, email: d.email, phone: d.phone, postcode: d.postcode, fulfilment: d.fulfilment,
-        payment: method?.label ?? "", items: items.map((c) => ({ id: c.id, name: c.name, year: c.year, price: c.price })),
-        total, notes: d.notes, status: "new",
-      });
-      saved = true;
-    } catch (err) {
-      console.error(err);
-    }
-    const r = await sendEmail(
-      SITE.orderEmail,
-      `New caravan order ${ref}`,
-      {
-        "Order reference": ref,
-        "Full name": d.name,
-        Email: d.email,
-        Phone: d.phone,
-        Postcode: d.postcode,
-        Fulfilment: d.fulfilment,
-        "Payment method": method?.label ?? "",
-        Caravans: items.map((c) => `${c.name} (${c.year}) - ${formatGBP(c.price)}`).join("; "),
-        Total: formatGBP(total),
-        Notes: d.notes || "-",
-      },
-      d.email,
-    );
-    setSending(false);
-    if (r.ok || saved) finish();
-    else setMailto(r.mailto);
+    if (tab) tab.location.href = url;
+    else setTimeout(() => (window.location.href = url), 300);
   };
 
   return (
@@ -139,35 +139,27 @@ export default function Checkout() {
 
               {step === 2 && (
                 <motion.div key="s2" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.4 }}>
-                  <h2 className="text-3xl font-semibold text-forest">Review and send</h2>
+                  <h2 className="text-3xl font-semibold text-forest">Review and place order</h2>
                   <dl className="mt-6 grid gap-4 rounded-2xl bg-cream p-6 text-sm sm:grid-cols-2">
-                    {[["Name", d.name], ["Email", d.email], ["Phone", d.phone], ["Postcode", d.postcode || "-"], ["Fulfilment", d.fulfilment], ["Payment", method?.label ?? ""]].map(([k, v]) => (
+                    {[["Name", d.name], ["Email", d.email], ["Phone", d.phone], ["Postcode", d.postcode.toUpperCase() || "-"], ["Fulfilment", d.fulfilment], ["Payment", method?.label ?? ""]].map(([k, v]) => (
                       <div key={k}><dt className="text-xs uppercase tracking-wider text-muted">{k}</dt><dd className="font-semibold text-forest">{v}</dd></div>
                     ))}
                   </dl>
-                  <div className="mt-5 flex items-start gap-3 rounded-2xl border border-brass/30 bg-brass/10 p-4 text-sm text-ink">
-                    <Icon name="shield" className="h-5 w-5 shrink-0 text-brass-2" />
-                    <span>Your order is sent to our team, who will confirm availability and email you an invoice with payment instructions. You are welcome to view the caravan before paying.</span>
+                  <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#25D366]/40 bg-[#25D366]/10 p-4 text-sm text-ink">
+                    <WhatsAppLogo className="h-5 w-5 shrink-0 text-[#1a9e4b]" />
+                    <span>Placing your order opens WhatsApp with your order already written. Just press <strong>send</strong> and our team will reply to confirm and arrange payment. You are welcome to view the caravan before paying.</span>
                   </div>
                   <label className="mt-5 flex items-start gap-3 text-sm">
                     <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#c8963e]" />
                     <span>I agree that {SITE.name} may contact me about this order.</span>
                   </label>
 
-                  {mailto ? (
-                    <div className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-forest/10">
-                      <p className="font-semibold text-forest">We could not send automatically.</p>
-                      <p className="mt-1 text-sm text-muted">Tap below to send your order from your own email app.</p>
-                      <a href={mailto} onClick={() => setTimeout(finish, 400)} className="btn-brass mt-4 w-full py-4"><Icon name="mail" className="h-4 w-4" /> Email My Order</a>
-                    </div>
-                  ) : (
-                    <div className="mt-8 flex gap-3">
-                      <button onClick={() => setStep(1)} className="btn-outline"><Icon name="back" className="h-4 w-4" /> Back</button>
-                      <button disabled={!agree || sending} onClick={send} className="btn-brass flex-1 py-4">
-                        {sending ? "Sending..." : <><Icon name="mail" className="h-4 w-4" /> Send Order to Our Team</>}
-                      </button>
-                    </div>
-                  )}
+                  <div className="mt-8 flex gap-3">
+                    <button onClick={() => setStep(1)} className="btn-outline"><Icon name="back" className="h-4 w-4" /> Back</button>
+                    <button disabled={!agree || sending} onClick={placeOrder} className="btn flex-1 bg-[#25D366] py-4 text-base text-white shadow-lg shadow-[#25D366]/30 hover:bg-[#1ebe5b]">
+                      {sending ? "Opening WhatsApp..." : <><WhatsAppLogo className="h-5 w-5" /> Place Order</>}
+                    </button>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
