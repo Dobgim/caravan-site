@@ -135,6 +135,14 @@ create policy enquiries_admin  on public.enquiries for select using (public.is_a
 create policy enquiries_update on public.enquiries for update using (public.is_admin()) with check (public.is_admin());
 create policy enquiries_delete on public.enquiries for delete using (public.is_admin());
 
+-- 3b) Table access for the website's roles (row level security above still applies)
+grant usage on schema public to anon, authenticated;
+grant select on public.caravans, public.gallery, public.settings, public.reviews to anon, authenticated;
+grant insert on public.orders, public.enquiries, public.reviews to anon, authenticated;
+grant select, insert, update, delete on public.caravans, public.gallery, public.settings, public.reviews, public.orders, public.enquiries to authenticated;
+grant select on public.admins to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- 4) Photo storage -----------------------------------------------------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('media', 'media', true, 10485760, array['image/jpeg','image/png','image/webp'])

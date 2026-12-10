@@ -2,23 +2,23 @@
 
 The admin lives at **`/admin`** (for example `https://your-site.vercel.app/admin`).
 
-Until Supabase is connected it runs in **demo mode**: password `admin123`, and changes are saved only in that browser. Customers will not see them.
+The website is connected to the Supabase project **caravan** (`zwbeooiunzylwyealwdy`, region eu-west-1).
+Every caravan, photo, order, enquiry, review and setting is stored there in the cloud, so the admin works the same from any phone or computer.
 
-## Go live (about 10 minutes, free)
+- **Admin login:** `admin@example.com` (the password was given to you separately). Change it under **Admin > Settings > Account**.
+- **Photos** are saved in the `media` storage bucket.
+- **Public sign-ups are off**, and only emails listed in the `admins` table can change anything.
+- Nothing needs setting in Vercel. The project URL and publishable key are built in (`src/lib/store.ts`). The publishable key is safe to be public; the security rules in `supabase/schema.sql` protect the data.
 
-1. Create a free project at <https://supabase.com> (choose the London region).
-2. Open **SQL Editor > New query** and paste all of [`supabase/schema.sql`](supabase/schema.sql).
-   On line 9, change `you@example.com` to **your own email**, then click **Run**.
-3. Open **Authentication > Users > Add user > Create new user**. Use the same email and a strong password, and tick **Auto Confirm User**.
-4. Recommended: **Authentication > Sign In / Providers > Email**, turn off **Allow new users to sign up**.
-5. Open **Project Settings > API** and copy the **Project URL** and the **anon public** key.
-6. In **Vercel > your project > Settings > Environment Variables**, add:
-   - `VITE_SUPABASE_URL` = the Project URL
-   - `VITE_SUPABASE_ANON_KEY` = the anon public key
+### Rebuilding the database from scratch
 
-   Then go to **Deployments** and click **Redeploy**.
-   (To run it on your computer, put the same two lines in a `.env.local` file. See `.env.example`.)
-7. Visit `/admin`, sign in, then open **Settings** and enter your real phone, email and address.
+Paste [`supabase/schema.sql`](supabase/schema.sql) into **Supabase > SQL Editor** and run it. It is safe to run more than once.
+
+### Using your own email to sign in
+
+1. In **Authentication > Users**, create a user with your email (tick **Auto Confirm User**).
+2. In the **SQL Editor**, run `insert into public.admins (email) values ('your@email.com');`
+3. Optionally delete the `admin@example.com` user and its row in `admins`.
 
 ## What you can do in the admin
 
@@ -28,6 +28,8 @@ Until Supabase is connected it runs in **demo mode**: password `admin123`, and c
 - **Reviews**: reviews left on the website wait for your approval. You can also add, edit and hide reviews.
 - **Gallery**: upload, caption, categorise, reorder and delete gallery photos.
 - **Settings**: business name, order email, phone, WhatsApp, address, opening hours, map location, and your admin password.
+
+If `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set, they override the built-in project (see `.env.example`).
 
 Orders and enquiries are also emailed to the **order email** through FormSubmit.co. The first time, FormSubmit sends you an activation email. Click it once.
 

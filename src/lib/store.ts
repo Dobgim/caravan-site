@@ -4,8 +4,11 @@ import { caravans as caravanSeed } from "../data/caravans";
 import { gallery as gallerySeed, reviews as reviewSeed } from "../data/content";
 import type { Settings, TableName, Tables } from "./types";
 
-const URL_ = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+// Cloud database (Supabase). The publishable key is meant to be public: row level
+// security in supabase/schema.sql decides what visitors and admins may do.
+// Env vars override these defaults if you ever move to another project.
+const URL_ = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || "https://zwbeooiunzylwyealwdy.supabase.co";
+const KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || "sb_publishable_TbjcSAExDv7wlnmb7YtRjw_vYbDhwyG";
 
 export const sb: SupabaseClient | null = URL_ && KEY ? createClient(URL_, KEY) : null;
 export const MODE: "live" | "demo" = sb ? "live" : "demo";

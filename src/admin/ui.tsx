@@ -112,7 +112,7 @@ export function Pill({ v }: { v: string }) {
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-3xl bg-white p-5 shadow-sm ring-1 ring-forest/5 md:p-6 ${className}`}>{children}</div>;
+  return <div className={`rounded-3xl p-5 shadow-sm ring-1 ring-forest/5 md:p-6 ${/\bbg-/.test(className) ? "" : "bg-white"} ${className}`}>{children}</div>;
 }
 
 export function IconBtn({ icon, label, onClick, danger = false, disabled = false }: { icon: string; label: string; onClick: () => void; danger?: boolean; disabled?: boolean }) {

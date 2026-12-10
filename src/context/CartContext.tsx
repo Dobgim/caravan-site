@@ -12,6 +12,7 @@ type CartCtx = {
   ready: boolean;
   drawerOpen: boolean;
   setDrawerOpen: (v: boolean) => void;
+  justAdded: Caravan | null;
 };
 
 const Ctx = createContext<CartCtx | null>(null);
@@ -30,6 +31,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const { caravans, loading } = useData();
   const [ids, setIds] = useState<string[]>(load);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [justAddedId, setJustAddedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!justAddedId) return;
+    const t = setTimeout(() => setJustAddedId(null), 2800);
+    return () => clearTimeout(t);
+  }, [justAddedId]);
 
   useEffect(() => {
     try {
@@ -44,9 +52,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const items = ids.map((id) => caravans.find((c) => c.id === id)).filter((c): c is Caravan => !!c && c.status === "available");
     return {
       items,
+      // adding does not open the basket; a short notice confirms it instead
       add: (id) => {
         setIds((s) => (s.includes(id) ? s : [...s, id]));
-        setDrawerOpen(true);
+        setJustAddedId(id);
       },
       remove: (id) => setIds((s) => s.filter((x) => x !== id)),
       clear: () => setIds([]),
@@ -55,8 +64,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       ready: !loading,
       drawerOpen,
       setDrawerOpen,
+      justAdded: caravans.find((c) => c.id === justAddedId) ?? null,
     };
-  }, [ids, caravans, loading, drawerOpen]);
+  }, [ids, caravans, loading, drawerOpen, justAddedId]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -38,8 +38,8 @@ export default function Caravans() {
     <>
       <PageHero title="Caravans for Sale" eyebrow="Our stock" image="/images/camelford.jpg" sub="Quality used touring caravans, inspected and ready to tow." />
       <section className="mx-auto max-w-7xl px-5 py-16">
-        <div className="sticky top-[76px] z-30 -mx-2 mb-10 grid gap-3 rounded-3xl bg-white/95 p-3 shadow-lg ring-1 ring-forest/5 backdrop-blur md:grid-cols-[2fr_1fr_1fr_1fr]">
-          <label className="relative">
+        <div className="z-30 mb-10 grid grid-cols-2 gap-2 rounded-3xl bg-white/95 p-3 shadow-lg ring-1 ring-forest/5 backdrop-blur md:sticky md:top-[76px] md:-mx-2 md:grid-cols-[2fr_1fr_1fr_1fr] md:gap-3">
+          <label className="relative col-span-2 md:col-span-1">
             <Icon name="search" className="absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search make, model or layout" className="field border-0 bg-cream pl-11" />
           </label>
@@ -51,13 +51,13 @@ export default function Caravans() {
             <option value="">Any price</option>
             {[5000, 7500, 10000, 15000, 20000].map((p) => <option key={p} value={p}>Up to &pound;{p.toLocaleString("en-GB")}</option>)}
           </select>
-          <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof sorts)} className="field border-0 bg-cream">
+          <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof sorts)} className="field col-span-2 border-0 bg-cream md:col-span-1">
             {Object.entries(sorts).map(([k, s]) => <option key={k} value={k}>{s.label}</option>)}
           </select>
         </div>
         <p className="mb-6 text-sm text-muted">{list.length} caravan{list.length === 1 ? "" : "s"} found</p>
         <motion.div layout className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence>
             {list.map((c, i) => <CaravanCard key={c.id} c={c} i={i} />)}
           </AnimatePresence>
         </motion.div>
