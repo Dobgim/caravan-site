@@ -19,7 +19,7 @@ export default function Contact() {
   return (
     <>
       <PageHero title="Contact Us" eyebrow="Get in touch" image="/images/holidaypark.jpg" sub="Book a viewing or ask us anything." />
-      <section className={`mx-auto -mt-16 grid max-w-7xl gap-5 px-5 md:grid-cols-2 ${cards.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+      <section className={`mx-auto -mt-16 grid max-w-7xl gap-5 px-5 md:grid-cols-2 [&>*]:min-w-0 ${cards.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         {cards.map(([ic, t, v, href], i) => (
           <Reveal key={t} delay={i * 0.1}>
             <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="relative z-10 flex items-center gap-4 rounded-3xl bg-white p-6 shadow-xl transition hover:-translate-y-1">

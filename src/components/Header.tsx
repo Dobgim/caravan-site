@@ -52,11 +52,11 @@ export default function Header() {
     <>
       <div className="hidden bg-pine text-xs text-white/75 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2">
-          <span className="flex items-center gap-2"><Icon name="truck" className="h-4 w-4 text-brass" /> {SITE.deliveryNote}</span>
-          <div className="flex items-center gap-6">
+          <span className="flex min-w-0 items-center gap-2 truncate"><Icon name="truck" className="h-4 w-4 shrink-0 text-brass" /> <span className="truncate">{SITE.deliveryNote}</span></span>
+          <div className="flex shrink-0 items-center gap-6">
             {SITE.phone && <a href={`tel:${telHref(SITE.phone)}`} className="flex items-center gap-1.5 hover:text-brass"><Icon name="phone" className="h-3.5 w-3.5" /> {SITE.phone}</a>}
             {SITE.whatsapp && <a href={waLink(SITE.whatsapp)} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-brass"><WhatsAppLogo className="h-3.5 w-3.5" /> {SITE.whatsapp}</a>}
-            <a href={`mailto:${SITE.orderEmail}`} className="flex items-center gap-1.5 hover:text-brass"><Icon name="mail" className="h-3.5 w-3.5" /> {SITE.orderEmail}</a>
+            <a href={`mailto:${SITE.orderEmail}`} className="hidden items-center gap-1.5 hover:text-brass xl:flex"><Icon name="mail" className="h-3.5 w-3.5" /> {SITE.orderEmail}</a>
           </div>
         </div>
       </div>

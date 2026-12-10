@@ -105,12 +105,12 @@ export default function CaravanList() {
                   <div className="mt-1"><QuickPrice c={c} onSaved={(s) => setRows((r) => r?.map((x) => (x.id === s.id ? s : x)) ?? null)} /></div>
                 </div>
               </div>
-              <div className="flex items-center justify-between gap-2 border-t border-forest/10 pt-2 sm:border-0 sm:pt-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-forest/10 pt-2 sm:border-0 sm:pt-0">
                 <select value={c.status} onChange={(e) => setStatus(c, e.target.value as CaravanStatus)} className="rounded-full border border-forest/15 bg-cream px-3 py-2 text-xs font-semibold capitalize" aria-label="Status">
                   {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                 </select>
                 <span className="hidden sm:inline"><Pill v={c.status} /></span>
-                <div className="flex">
+                <div className="ml-auto flex flex-wrap justify-end">
                   {filter === "all" && !q && <><IconBtn icon="up" label="Move up" onClick={() => move(c, -1)} /><IconBtn icon="down" label="Move down" onClick={() => move(c, 1)} /></>}
                   <IconBtn icon="star" label={c.featured ? "Unfeature" : "Feature on home page"} onClick={() => toggleFeatured(c)} />
                   <IconBtn icon="copy" label="Duplicate" onClick={() => duplicate(c)} />

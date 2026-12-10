@@ -27,10 +27,10 @@ export default function About() {
       <section className="relative overflow-hidden py-28 text-white">
         <div className="absolute inset-0 bg-fixed bg-cover bg-center" style={{ backgroundImage: "url(/images/ingleborough.jpg)" }} />
         <div className="absolute inset-0 bg-pine/75" />
-        <div className="relative mx-auto grid max-w-7xl gap-8 px-5 text-center md:grid-cols-4">
+        <div className="relative mx-auto grid max-w-7xl gap-8 px-5 text-center sm:grid-cols-2 lg:grid-cols-4">
           {[["Inspected", "Every caravan"], ["Nationwide", "UK delivery"], ["Fair", "Part-exchange prices"], ["Friendly", "Aftercare support"]].map(([n, l], i) => (
             <Reveal key={l} delay={i * 0.1}>
-              <p className="font-display text-4xl font-semibold text-brass md:text-5xl">{n}</p>
+              <p className="font-display text-4xl font-semibold text-brass xl:text-5xl">{n}</p>
               <p className="mt-2 text-white/75">{l}</p>
             </Reveal>
           ))}

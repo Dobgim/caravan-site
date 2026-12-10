@@ -38,7 +38,7 @@ export default function Footer() {
           <h4 className="mb-4 text-lg text-white">Get in Touch</h4>
           {SITE.phone && <a href={`tel:${telHref(SITE.phone)}`} className="mb-2 flex items-center gap-2 text-sm hover:text-brass"><Icon name="phone" className="h-4 w-4 text-brass" /> {SITE.phone}</a>}
           {SITE.whatsapp && <a href={waLink(SITE.whatsapp)} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm hover:text-brass"><WhatsAppLogo className="h-4 w-4 text-[#25D366]" /> {SITE.whatsapp}</a>}
-          <a href={`mailto:${SITE.orderEmail}`} className="mt-2 flex items-center gap-2 text-sm hover:text-brass"><Icon name="mail" className="h-4 w-4 text-brass" /> {SITE.orderEmail}</a>
+          <a href={`mailto:${SITE.orderEmail}`} className="mt-2 flex items-center gap-2 text-sm break-all hover:text-brass"><Icon name="mail" className="h-4 w-4 shrink-0 text-brass" /> {SITE.orderEmail}</a>
           <Link to="/contact-us" className="btn-brass mt-6">Book a Viewing</Link>
         </div>
       </div>
